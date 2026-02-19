@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        :root {
+            --pink: #ff85a2;
+            --dark-pink: #f06292;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            background: radial-gradient(circle, #ffebee, #f8bbd0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        #screen1 { text-align: center; cursor: pointer; }
+        .gift-box { font-size: 80px; transition: transform 0.3s; }
+        .gift-box:hover { transform: scale(1.1) rotate(5deg); }
+
+        #screen2 {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            border: 2px solid var(--pink);
+            border-radius: 5px;
+            outline: none;
+            width: 200px;
+        }
+        button {
+            background: var(--pink);
+            color: white; border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #screen3 {
+            display: none;
+            perspective: 1000px;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .gallery-container {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateGallery 20s linear infinite;
+        }
+
+        .gallery-container img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        @keyframes rotateGallery {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        h2 { color: var(--dark-pink); margin-bottom: 50px; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="screen1">
+        <div class="gift-box">🎁</div>
+        <p>Open the gift, cutie! :3</p>
+    </div>
+
+    <div id="screen2">
+        <h3>What's your beautiful name?</h3>
+        <input type="text" id="userName" placeholder="Enter name...">
+        <br>
+        <button onclick="showGallery()">OK</button>
+    </div>
+
+    <div id="screen3">
+        <h2 id="birthdayMessage">Happy Birthday!</h2>
+        <div class="gallery-container" id="gallery">
+            <img src="https://picsum.photos/200/300?random=1" style="transform: rotateY(0deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=2" style="transform: rotateY(45deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=3" style="transform: rotateY(90deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=4" style="transform: rotateY(135deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=5" style="transform: rotateY(180deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=6" style="transform: rotateY(225deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=7" style="transform: rotateY(270deg) translateZ(300px);">
+            <img src="https://picsum.photos/200/300?random=8" style="transform: rotateY(315deg) translateZ(300px);">
+        </div>
+    </div>
+
+    <script>
+        const s1 = document.getElementById('screen1');
+        const s2 = document.getElementById('screen2');
+        const s3 = document.getElementById('screen3');
+
+        s1.addEventListener('click', () => {
+            s1.classList.add('hidden');
+            s2.style.display = 'block';
+        });
+
+        function showGallery() {
+            const name = document.getElementById('userName').value;
+            if(name.trim() === "") return alert("Please enter a name!");
+            
+            document.getElementById('birthdayMessage').innerText = `Happy Birthday, ${name}! ✨`;
+            s2.style.display = 'none';
+            s3.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
